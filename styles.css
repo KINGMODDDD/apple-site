@@ -1,0 +1,1240 @@
+/* ==========================================================================
+   apple.com Design Language — Minimal, Editorial, Full-Bleed Studio Tiles
+   Built on design skills: premium, minimal, clean, sleek, glassmorphism, spacious
+   ========================================================================== */
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  /* Apple semantic palette */
+  --bg-page: #ffffff;
+  --bg-light: #f5f5f7;
+  --bg-dark: #000000;
+  --bg-nav: rgba(251, 251, 253, 0.8);
+  --text-dark: #1d1d1f;
+  --text-dark-muted: #6e6e73;
+  --text-light: #f5f5f7;
+  --text-light-muted: #a1a1a6;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-dark-link: #2997ff;
+  --hairline: #d2d2d7;
+  --hairline-dark: rgba(255, 255, 255, 0.14);
+
+  /* Gutter & spacing */
+  --nav-h: 44px;
+  --tile-gap: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+/* ==========================================================================
+   Global 44px Frosted Navigation Bar
+   ========================================================================== */
+.gnav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.gnav__inner {
+  max-width: 1024px;
+  height: var(--nav-h);
+  margin-inline: auto;
+  padding-inline: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gnav__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: var(--nav-h);
+  color: var(--text-dark);
+  opacity: 0.88;
+  transition: opacity 160ms ease;
+}
+
+.gnav__logo:hover {
+  opacity: 1;
+}
+
+.gnav__links {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(29, 29, 31, 0.82);
+}
+
+.gnav__links a {
+  padding-block: 10px;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.gnav__links a:hover {
+  color: #000000;
+}
+
+.gnav__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gnav__icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(29, 29, 31, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.gnav__icon:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.gnav__badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 15px;
+  height: 15px;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: var(--text-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Search Panel */
+.search-panel {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.search-panel__inner {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 20px 20px 28px;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.search-input-wrap input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.search-results {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.search-hint {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+  margin-bottom: 4px;
+}
+
+.search-results a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: background 140ms ease;
+}
+
+.search-results a:hover {
+  background: var(--bg-light);
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  padding: 12px 24px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.98);
+  display: grid;
+  gap: 4px;
+}
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+.mobile-nav a {
+  padding: 10px 4px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   Announcement Ribbon
+   ========================================================================== */
+.ribbon {
+  background: #ffffff;
+  text-align: center;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.ribbon p {
+  margin: 0;
+}
+
+.ribbon a {
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.ribbon a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Apple Pill Buttons
+   ========================================================================== */
+.ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease);
+}
+
+.ap-btn:active {
+  transform: scale(0.97);
+}
+
+.ap-btn--sm {
+  min-height: 36px;
+  padding: 7px 16px;
+  font-size: 14px;
+}
+
+.ap-btn--full {
+  width: 100%;
+}
+
+.ap-btn--solid {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.ap-btn--solid:hover {
+  background: var(--blue-hover);
+}
+
+.ap-btn--outline {
+  background: transparent;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.ap-btn--outline:hover {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.tile--dark .ap-btn--outline {
+  border-color: var(--blue-dark-link);
+  color: var(--blue-dark-link);
+}
+
+.tile--dark .ap-btn--outline:hover {
+  background: var(--blue-dark-link);
+  color: #000000;
+}
+
+/* ==========================================================================
+   Full-Bleed Editorial Tiles
+   ========================================================================== */
+.tile {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+}
+
+.tile--light {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.tile--dark {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.tile--hero {
+  min-height: 540px;
+  padding-top: 52px;
+  margin-bottom: var(--tile-gap);
+}
+
+.tile--promo {
+  min-height: 490px;
+  padding-top: 46px;
+}
+
+.tile__copy {
+  position: relative;
+  z-index: 3;
+  padding-inline: 20px;
+  max-width: 640px;
+}
+
+.tile__title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.07143;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tile__title--sm {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.inline-apple {
+  transform: translateY(-2px);
+}
+
+.tile__kicker {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-dark-muted);
+}
+
+.tile__subtitle {
+  margin: 6px 0 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.004em;
+}
+
+.tile__subtitle--sm {
+  font-size: clamp(1.05rem, 1.6vw, 1.3125rem);
+  line-height: 1.24;
+}
+
+.tile--dark .tile__subtitle {
+  color: #f5f5f7;
+}
+
+.tile__actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.tile__media {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 28px;
+  pointer-events: none;
+}
+
+/* 2-Column Promo Grid */
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--tile-gap);
+  padding-inline: 0;
+  margin-bottom: var(--tile-gap);
+}
+
+/* ==========================================================================
+   Minimalist Studio Hardware Visuals (Pure CSS, Zero Broken Assets)
+   ========================================================================== */
+
+/* 1. iPhone 16 Pro Studio Camera Array */
+.tile__media--iphone-pro {
+  min-height: 310px;
+}
+
+.studio-glow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(196, 152, 114, 0.36) 0%, rgba(120, 86, 62, 0.14) 42%, transparent 72%);
+  filter: blur(42px);
+}
+
+.pro-silhouette {
+  position: relative;
+  width: min(360px, 84vw);
+  height: 290px;
+  border-radius: 56px 56px 0 0;
+  background: linear-gradient(155deg, #4b3d31 0%, #241c16 38%, #0d0b0a 100%);
+  border: 6px solid #c9af95;
+  border-bottom: none;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 224, 0.4),
+    0 -14px 80px rgba(196, 152, 114, 0.22);
+}
+
+.pro-edge-light {
+  position: absolute;
+  inset: -6px -6px 0 -6px;
+  border-radius: 56px 56px 0 0;
+  background: linear-gradient(90deg, transparent 2%, rgba(255, 232, 208, 0.35) 14%, transparent 32%, transparent 72%, rgba(255, 232, 208, 0.24) 90%, transparent 98%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  padding: 2px;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.pro-bump {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  width: 174px;
+  height: 184px;
+  border-radius: 42px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.pro-lens {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, #3c5480 0%, #141c2c 24%, #020305 56%, #000 72%),
+    linear-gradient(145deg, #d7bfa6, #6d5845);
+  border: 5px solid #bfa489;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+    0 10px 22px rgba(0, 0, 0, 0.75);
+}
+
+.pro-lens--1 { top: 14px; left: 14px; }
+.pro-lens--2 { bottom: 14px; left: 14px; }
+.pro-lens--3 { top: 50%; right: 12px; transform: translateY(-50%); }
+
+.pro-flash {
+  position: absolute;
+  top: 18px;
+  right: 32px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e4, #cbba93);
+  box-shadow: 0 0 12px rgba(255, 244, 210, 0.45);
+}
+
+.pro-lidar {
+  position: absolute;
+  bottom: 18px;
+  right: 32px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 2. iPhone 16 Ultramarine Duo */
+.tile__media--iphone-16 {
+  min-height: 310px;
+  padding-bottom: 0;
+}
+
+.duo-phones {
+  position: relative;
+  width: 340px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.duo-phone {
+  position: absolute;
+  width: 178px;
+  height: 270px;
+  border-radius: 38px 38px 0 0;
+  border-bottom: none;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+.duo-phone--back {
+  left: 34px;
+  height: 246px;
+  transform: rotate(-8deg);
+  transform-origin: bottom center;
+  background: linear-gradient(155deg, #c2e3dc 0%, #7bb5a8 100%);
+  border: 4px solid #e5f3f0;
+}
+
+.duo-phone--front {
+  right: 36px;
+  background: linear-gradient(155deg, #5d7be8 0%, #2c47b8 65%, #1d3187 100%);
+  border: 4px solid #96acf7;
+  z-index: 2;
+}
+
+.duo-cam {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  width: 48px;
+  height: 92px;
+  border-radius: 26px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+}
+
+.duo-cam span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3f5c91, #060912 65%);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+/* 3. MacBook Air Studio Silhouette */
+.tile__media--mac {
+  min-height: 300px;
+  padding-bottom: 44px;
+  align-items: center;
+}
+
+.mac-art {
+  width: min(560px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mac-lid {
+  width: 82%;
+  aspect-ratio: 16 / 10;
+  padding: 10px 10px 12px;
+  border-radius: 18px 18px 4px 4px;
+  background: linear-gradient(160deg, #3c3d42, #17181b);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 -8px 70px rgba(74, 134, 255, 0.2);
+}
+
+.mac-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #2a5599 0%, #0f1c33 48%, #040508 100%);
+}
+
+.mac-wave {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 108%, #63a4ff 0%, #2c62c7 38%, transparent 72%),
+    radial-gradient(ellipse 70% 35% at 22% 95%, #a1c9ff 0%, transparent 65%);
+  opacity: 0.9;
+}
+
+.mac-base {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 3px 3px 14px 14px;
+  background: linear-gradient(180deg, #d7d9de 0%, #8e9198 65%, #484a50 100%);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.65);
+}
+
+.mac-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: #5b5e66;
+}
+
+/* 4. Apple Watch Series 10 */
+.tile__media--watch {
+  min-height: 270px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+
+.watch-strap {
+  width: 104px;
+  height: 52px;
+  background: linear-gradient(90deg, #1b1c1f, #2f3036, #1b1c1f);
+}
+.watch-strap--top { border-radius: 18px 18px 0 0; }
+.watch-strap--bottom { border-radius: 0 0 18px 18px; }
+
+.watch-case {
+  position: relative;
+  width: 158px;
+  height: 188px;
+  border-radius: 44px;
+  padding: 9px;
+  background: linear-gradient(145deg, #2d2e33, #0b0b0d 60%, #3d3e45);
+  border: 2px solid #52545c;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+}
+
+.watch-crown {
+  position: absolute;
+  right: -7px;
+  top: 46px;
+  width: 7px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #62646d, #232428);
+}
+
+.watch-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  background: radial-gradient(circle, #181a20, #000000 72%);
+  overflow: hidden;
+}
+
+.watch-ticks {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+}
+
+.watch-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 99px;
+}
+
+.watch-hand--h {
+  width: 4px;
+  height: 44px;
+  margin-left: -2px;
+  background: #f5f5f7;
+  transform: rotate(-52deg);
+}
+
+.watch-hand--m {
+  width: 3px;
+  height: 58px;
+  margin-left: -1.5px;
+  background: #2997ff;
+  transform: rotate(58deg);
+}
+
+.watch-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* 5. AirPods Pro 2 */
+.tile__media--airpods {
+  min-height: 270px;
+  align-items: center;
+  padding-bottom: 30px;
+}
+
+.pod-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 34px;
+}
+
+.pod {
+  position: relative;
+  width: 78px;
+  height: 162px;
+}
+
+.pod--left { transform: rotate(-16deg); }
+.pod--right { transform: rotate(16deg) scaleX(-1); }
+
+.pod__head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 62px;
+  border-radius: 36px 40px 30px 28px;
+  background: linear-gradient(145deg, #ffffff 0%, #dcdde2 58%, #90939b 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.pod__stem {
+  position: absolute;
+  top: 46px;
+  left: 26px;
+  width: 24px;
+  height: 112px;
+  border-radius: 8px 8px 14px 14px;
+  background: linear-gradient(90deg, #b8bac2, #f5f6f8 48%, #777a82);
+}
+
+/* 6. iPad Pro */
+.tile__media--ipad {
+  min-height: 250px;
+  padding-bottom: 36px;
+  align-items: center;
+}
+
+.ipad-slab {
+  width: min(320px, 78vw);
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #3a3a3f, #111113);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
+}
+
+.ipad-display {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050507;
+}
+
+.ipad-ribbon {
+  position: absolute;
+  inset: -15%;
+  background:
+    conic-gradient(from 210deg at 50% 50%, #ff5e3a, #af52de, #007aff, #00c7be, #ff5e3a);
+  filter: blur(26px);
+  opacity: 0.78;
+}
+
+/* 7. Vision Pro */
+.tile__media--vision {
+  min-height: 250px;
+  align-items: center;
+  padding-bottom: 36px;
+}
+
+.vision-visor {
+  position: relative;
+  width: min(320px, 78vw);
+  height: 136px;
+  border-radius: 68px 68px 54px 54px;
+  background: linear-gradient(160deg, #f1f2f5, #b4b7bf 55%, #777a82);
+  padding: 8px;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.2);
+}
+
+.vision-glass {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 60px 60px 46px 46px;
+  background:
+    radial-gradient(ellipse 65% 45% at 32% 30%, rgba(114, 180, 255, 0.45), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 72% 68%, rgba(255, 166, 120, 0.35), transparent 65%),
+    linear-gradient(180deg, #1b1d24, #07080a);
+}
+
+/* 8. Trade In */
+.tile__media--trade {
+  min-height: 250px;
+  align-items: center;
+  padding-bottom: 36px;
+}
+
+.trade-cards {
+  position: relative;
+  width: 240px;
+  height: 160px;
+}
+
+.trade-card {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 34px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14);
+}
+
+.trade-card--1 {
+  left: 10px;
+  top: 6px;
+  background: linear-gradient(145deg, #2997ff, #0071e3);
+  transform: rotate(-10deg);
+}
+
+.trade-card--2 {
+  right: 10px;
+  top: 6px;
+  background: linear-gradient(145deg, #ffffff, #d7d8dd);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transform: rotate(10deg);
+}
+
+/* 9. MagSafe */
+.tile__media--magsafe {
+  min-height: 250px;
+  align-items: center;
+  padding-bottom: 36px;
+}
+
+.magsafe-ring {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 18px solid #f5f5f7;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(41, 151, 255, 0.35);
+}
+
+.magsafe-line {
+  position: absolute;
+  left: 50%;
+  bottom: -52px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 36px;
+  border-radius: 99px;
+  background: #f5f5f7;
+}
+
+/* ==========================================================================
+   Iconic Apple Light Gray Footer
+   ========================================================================== */
+.footer {
+  background: var(--bg-light);
+  color: var(--text-dark-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.footer__inner {
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 20px 22px 28px;
+}
+
+.footer__notes {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.footer__notes p {
+  margin: 0 0 8px;
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__col h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.footer__col a:hover {
+  text-decoration: underline;
+  color: var(--text-dark);
+}
+
+.footer__bottom {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer__legal a:hover {
+  text-decoration: underline;
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   Minimal Apple Sheet Modals
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--text-dark);
+  padding: 32px 28px 28px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-light);
+  color: var(--text-dark-muted);
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__close:hover {
+  background: #e5e5ea;
+  color: var(--text-dark);
+}
+
+.modal__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark-muted);
+}
+
+.modal__title {
+  margin: 4px 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.modal__desc {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--text-dark-muted);
+  line-height: 1.5;
+}
+
+.modal__specs {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.modal__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.m-swatch {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  font-size: 13px;
+}
+
+.m-swatch.is-active {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.modal__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.modal__price {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-list {
+  margin-top: 8px;
+}
+
+.bag-empty {
+  color: var(--text-dark-muted);
+  font-size: 14px;
+}
+
+.bag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.bag-row span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dark-muted);
+}
+
+.bag-row__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.bag-del {
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  padding: 4px;
+}
+
+.bag-summary {
+  margin-top: 18px;
+}
+
+.bag-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.bag-total strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (min-width: 834px) {
+  .gnav__links {
+    display: flex;
+  }
+
+  .gnav__menu {
+    display: none;
+  }
+
+  .tile--hero {
+    min-height: 620px;
+    padding-top: 60px;
+  }
+
+  .tile--promo {
+    min-height: 560px;
+    padding-top: 52px;
+  }
+
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: var(--tile-gap);
+  }
+
+  .footer__cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
